@@ -1,0 +1,50 @@
+{
+  "_draft": true,
+  "_needs": [
+    "cause",
+    "fix.steps",
+    "fix.verify",
+    "platforms",
+    "severity",
+    "title(改成用户说得出口的话)"
+  ],
+  "id": "codex.TODO.drain-unified-exec-launch-failure-events-before-",
+  "tool": "codex",
+  "title": "Drain unified exec launch failure events before session shutdown",
+  "symptoms": [
+    "Drain unified exec launch failure events before session shutdown"
+  ],
+  "errors": [],
+  "platforms": [],
+  "severity": "major",
+  "cause": "TODO：写清楚机制。写不出机制就别收这条 —— 「可能是环境问题」不是病因。",
+  "fix": {
+    "steps": [
+      {
+        "desc": "TODO：填修复步骤。非只读的步骤必须写 rollback。",
+        "risk": "read-only"
+      }
+    ],
+    "verify": "TODO：怎么证明真修好了。命令退出码为 0 不算。",
+    "auto": false
+  },
+  "evidence": "reported",
+  "verified_on": {
+    "date": "2026-11-30",
+    "note": "自动采集自 codex#64346，尚未验证"
+  },
+  "aliases": [
+    "codex#64346"
+  ],
+  "sources": [
+    "https://github.com/openai/codex/pull/64346"
+  ],
+  "tags": [],
+  "_upstream": {
+    "state": "closed",
+    "comments": 1,
+    "reactions": 1,
+    "created": "2026-11-27",
+    "body_excerpt": "Drain unified exec launch failure events before session shutdown\n\n## Why\n\nA launch failure can still be publishing its command events after the turn\nis interrupted. If the session shuts down during publication, the failed\ncommand can be lost from persisted thread history.\n\n## What changed\n\nTrack in-flight launch failure publications and wait for them to finish\nbefore running session-end hooks and emitting the thread-stop event.\nOnce shutdown closes the tracker, skip new launch failure publications.\n\n## Testing\n\nAdd a regression test that pauses publication for a command with a missing\nworking directory, interrupts the turn, and requests shutdown. It checks\nthat shutdown waits and that persisted history records the command as failed\nin the interrupted turn.\n\n<!-- copyberry-projection-id: 6aec415279a6711224e2ae42c1c289ad964b6ea18ad5a5e7e1dc6023789ebb79 -->"
+  }
+}

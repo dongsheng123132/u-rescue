@@ -1,0 +1,50 @@
+{
+  "_draft": true,
+  "_needs": [
+    "cause",
+    "fix.steps",
+    "fix.verify",
+    "platforms",
+    "severity",
+    "title(改成用户说得出口的话)"
+  ],
+  "id": "codex.TODO.seal-synthetic-mounts-in-read-restricted-linux-s",
+  "tool": "codex",
+  "title": "Seal synthetic mounts in read-restricted Linux sandboxes",
+  "symptoms": [
+    "Seal synthetic mounts in read-restricted Linux sandboxes"
+  ],
+  "errors": [],
+  "platforms": [],
+  "severity": "major",
+  "cause": "TODO：写清楚机制。写不出机制就别收这条 —— 「可能是环境问题」不是病因。",
+  "fix": {
+    "steps": [
+      {
+        "desc": "TODO：填修复步骤。非只读的步骤必须写 rollback。",
+        "risk": "read-only"
+      }
+    ],
+    "verify": "TODO：怎么证明真修好了。命令退出码为 0 不算。",
+    "auto": false
+  },
+  "evidence": "reported",
+  "verified_on": {
+    "date": "2026-11-30",
+    "note": "自动采集自 codex#64398，尚未验证"
+  },
+  "aliases": [
+    "codex#64398"
+  ],
+  "sources": [
+    "https://github.com/openai/codex/pull/64398"
+  ],
+  "tags": [],
+  "_upstream": {
+    "state": "closed",
+    "comments": 1,
+    "reactions": 1,
+    "created": "2026-11-27",
+    "body_excerpt": "Seal synthetic mounts in read-restricted Linux sandboxes\n\n## Why\n\nRead-restricted sandboxes build a synthetic filesystem around paths\ngranted by policy. Leaving the backing mounts writable lets commands\nmodify synthetic directories outside explicitly writable paths.\n\n## What changed\n\nRemount the synthetic root, minimal `/dev`, and applicable WSL masks\nread-only after bubblewrap finishes setting up mounts. The remounts\nare nonrecursive, so explicitly writable child mounts stay writable.\n\n## Testing\n\nExtend the sandbox regression test to check that commands can read an\napproved file through a symlink, write to `/dev/null`, and write to an\nallowed subdirectory under a denied parent. The test also checks that\ncommands cannot rename the synthetic directory containing the approved\nfile or create an ungranted directory under `/dev`.\n\n<!-- copyberry-projection-id: 3d1dbee5575056d5f402d92fbf2f02d7aa236e5ab7274db4a2a4db1741775e0c -->"
+  }
+}
