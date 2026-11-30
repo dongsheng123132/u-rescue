@@ -1,0 +1,50 @@
+{
+  "_draft": true,
+  "_needs": [
+    "cause",
+    "fix.steps",
+    "fix.verify",
+    "platforms",
+    "severity",
+    "title(改成用户说得出口的话)"
+  ],
+  "id": "codex.TODO.add-metrics-for-statsig-updates-and-evaluations",
+  "tool": "codex",
+  "title": "Add metrics for Statsig updates and evaluations",
+  "symptoms": [
+    "Add metrics for Statsig updates and evaluations"
+  ],
+  "errors": [],
+  "platforms": [],
+  "severity": "major",
+  "cause": "TODO：写清楚机制。写不出机制就别收这条 —— 「可能是环境问题」不是病因。",
+  "fix": {
+    "steps": [
+      {
+        "desc": "TODO：填修复步骤。非只读的步骤必须写 rollback。",
+        "risk": "read-only"
+      }
+    ],
+    "verify": "TODO：怎么证明真修好了。命令退出码为 0 不算。",
+    "auto": false
+  },
+  "evidence": "reported",
+  "verified_on": {
+    "date": "2026-11-30",
+    "note": "自动采集自 codex#64184，尚未验证"
+  },
+  "aliases": [
+    "codex#64184"
+  ],
+  "sources": [
+    "https://github.com/openai/codex/pull/64184"
+  ],
+  "tags": [],
+  "_upstream": {
+    "state": "closed",
+    "comments": 1,
+    "reactions": 1,
+    "created": "2026-11-26",
+    "body_excerpt": "Add metrics for Statsig updates and evaluations\n\n## Why\n\nA Statsig gate can return `false` while bootstrap is in progress or\nbecause the cached evaluation is disabled. Update failures also share\na generic debug message, which makes recurring failures hard to diagnose.\n\n## What changed\n\nRecord OpenTelemetry counts and durations for bootstrap and refresh,\ntagged by outcome and failure category. Record gate and dynamic config\ncounts after successful updates. Skip update metrics while waiting for\nauthentication.\n\nCount gate and dynamic config reads by name, kind, and reason. Use fixed\nreason labels to distinguish fallback reads from evaluated reads while\nkeeping targeting values out of the metrics.\n\n## Testing\n\nCheck that a gate read during bootstrap and a read after bootstrap emit\ndistinct reasons, and that wrapped network policy denials retain the\n`policy` category.\n\n<!-- copyberry-projection-id: 7fac19ae20c565527d0717fba4975f9d41c8c2eb1341ae01c4a03583c4e59644 -->"
+  }
+}
