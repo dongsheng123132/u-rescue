@@ -1,0 +1,50 @@
+{
+  "_draft": true,
+  "_needs": [
+    "cause",
+    "fix.steps",
+    "fix.verify",
+    "platforms",
+    "severity",
+    "title(改成用户说得出口的话)"
+  ],
+  "id": "codex.TODO.offer-tls-1-3-for-statsig-metrics-under-managed-",
+  "tool": "codex",
+  "title": "Offer TLS 1.3 for Statsig metrics under managed network policies on macOS",
+  "symptoms": [
+    "Offer TLS 1.3 for Statsig metrics under managed network policies on macOS"
+  ],
+  "errors": [],
+  "platforms": [],
+  "severity": "major",
+  "cause": "TODO：写清楚机制。写不出机制就别收这条 —— 「可能是环境问题」不是病因。",
+  "fix": {
+    "steps": [
+      {
+        "desc": "TODO：填修复步骤。非只读的步骤必须写 rollback。",
+        "risk": "read-only"
+      }
+    ],
+    "verify": "TODO：怎么证明真修好了。命令退出码为 0 不算。",
+    "auto": false
+  },
+  "evidence": "reported",
+  "verified_on": {
+    "date": "2026-12-14",
+    "note": "自动采集自 codex#67898，尚未验证"
+  },
+  "aliases": [
+    "codex#67898"
+  ],
+  "sources": [
+    "https://github.com/openai/codex/pull/67898"
+  ],
+  "tags": [],
+  "_upstream": {
+    "state": "closed",
+    "comments": 1,
+    "reactions": 1,
+    "created": "2026-12-14",
+    "body_excerpt": "Offer TLS 1.3 for Statsig metrics under managed network policies on macOS\n\n## Why\n\nThe native macOS TLS client can successfully negotiate TLS 1.2, so the exporter never retries with `rustls` to offer TLS 1.3.\n\n## What changed\n\nUse `rustls` from the first connection when exporting Statsig metrics over HTTP on macOS under a managed network policy. Validate certificates through the macOS Keychain unless a configured CA bundle takes precedence.\n\n## Testing\n\nAdd a macOS regression test that clears custom CA settings and checks that the first `ClientHello` sent to a loopback collector includes a TLS 1.3 cipher suite.\n\n<!-- copyberry-projection-id: 4ce325bcbe2d6c4c15b5a66e31d40b26030010f4bdd5b2438b0741d222596113 -->"
+  }
+}

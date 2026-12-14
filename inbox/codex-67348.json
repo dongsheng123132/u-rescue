@@ -1,0 +1,50 @@
+{
+  "_draft": true,
+  "_needs": [
+    "cause",
+    "fix.steps",
+    "fix.verify",
+    "platforms",
+    "severity",
+    "title(改成用户说得出口的话)"
+  ],
+  "id": "codex.TODO.validate-app-server-config-overrides-and-preserv",
+  "tool": "codex",
+  "title": "Validate app-server config overrides and preserve saved daemon toggles",
+  "symptoms": [
+    "Validate app-server config overrides and preserve saved daemon toggles"
+  ],
+  "errors": [],
+  "platforms": [],
+  "severity": "major",
+  "cause": "TODO：写清楚机制。写不出机制就别收这条 —— 「可能是环境问题」不是病因。",
+  "fix": {
+    "steps": [
+      {
+        "desc": "TODO：填修复步骤。非只读的步骤必须写 rollback。",
+        "risk": "read-only"
+      }
+    ],
+    "verify": "TODO：怎么证明真修好了。命令退出码为 0 不算。",
+    "auto": false
+  },
+  "evidence": "reported",
+  "verified_on": {
+    "date": "2026-12-14",
+    "note": "自动采集自 codex#67348，尚未验证"
+  },
+  "aliases": [
+    "codex#67348"
+  ],
+  "sources": [
+    "https://github.com/openai/codex/pull/67348"
+  ],
+  "tags": [],
+  "_upstream": {
+    "state": "closed",
+    "comments": 1,
+    "reactions": 1,
+    "created": "2026-12-12",
+    "body_excerpt": "Validate app-server config overrides and preserve saved daemon toggles\n\nThe CLI skipped override validation for `codex app-server`. Older launchers\ncan replay saved feature toggles that Codex no longer recognizes, so\nrejecting every unknown key could break daemon restarts.\n\nValidate explicit `-c` overrides in both the CLI and the standalone app\nserver. Allow `codex app-server` to skip this check only when it runs\nwithout a subcommand on the default `unix://` control socket and every\noverride is a boolean feature toggle.\n\nReport validation failures as structured `configLoad` errors through\n`--print-startup-config` and `--startup-oauth`. OAuth replies preserve\nthe request ID.\n\nAdd tests for matching startup errors, the default socket exception,\nand preservation of saved toggles across daemon restarts.\n\n<!-- copyberry-projection-id: 07e266a7c63f8db3f73d9c97b52c7b173159dace8058d305d047145af702a09e -->"
+  }
+}
