@@ -1,0 +1,50 @@
+{
+  "_draft": true,
+  "_needs": [
+    "cause",
+    "fix.steps",
+    "fix.verify",
+    "platforms",
+    "severity",
+    "title(改成用户说得出口的话)"
+  ],
+  "id": "codex.TODO.warn-once-per-client-when-statsig-metrics-export",
+  "tool": "codex",
+  "title": "Warn once per client when Statsig metrics exports fail TLS on macOS",
+  "symptoms": [
+    "Warn once per client when Statsig metrics exports fail TLS on macOS"
+  ],
+  "errors": [],
+  "platforms": [],
+  "severity": "major",
+  "cause": "TODO：写清楚机制。写不出机制就别收这条 —— 「可能是环境问题」不是病因。",
+  "fix": {
+    "steps": [
+      {
+        "desc": "TODO：填修复步骤。非只读的步骤必须写 rollback。",
+        "risk": "read-only"
+      }
+    ],
+    "verify": "TODO：怎么证明真修好了。命令退出码为 0 不算。",
+    "auto": false
+  },
+  "evidence": "reported",
+  "verified_on": {
+    "date": "2026-12-14",
+    "note": "自动采集自 codex#67913，尚未验证"
+  },
+  "aliases": [
+    "codex#67913"
+  ],
+  "sources": [
+    "https://github.com/openai/codex/pull/67913"
+  ],
+  "tags": [],
+  "_upstream": {
+    "state": "closed",
+    "comments": 1,
+    "reactions": 1,
+    "created": "2026-12-14",
+    "body_excerpt": "Warn once per client when Statsig metrics exports fail TLS on macOS\n\n## Why\n\nA broken Statsig connection cannot report its own failures through metrics. Logging every failure would generate more SQLite log-write metrics to export.\n\n## What changed\n\nEmit `codex.statsig.tls_error` once per macOS Statsig HTTP client on the first TLS failure while warning logs are enabled. A startup failure before tracing is initialized leaves the warning available for a later failure.\n\n## Testing\n\nExtend the macOS test to reject an untrusted certificate from a TLS 1.3-only server. Verify that one failed export before tracing starts and two afterward produce exactly one warning.\n\n<!-- copyberry-projection-id: e8b7303e93669a4e44dd709ad047cbf5a9c4bb37242507121f59733fb858c8bb -->"
+  }
+}

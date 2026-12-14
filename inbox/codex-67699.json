@@ -1,0 +1,50 @@
+{
+  "_draft": true,
+  "_needs": [
+    "cause",
+    "fix.steps",
+    "fix.verify",
+    "platforms",
+    "severity",
+    "title(改成用户说得出口的话)"
+  ],
+  "id": "codex.TODO.end-active-tui-voice-sessions-when-windows-goes-",
+  "tool": "codex",
+  "title": "End active TUI voice sessions when Windows goes to sleep",
+  "symptoms": [
+    "End active TUI voice sessions when Windows goes to sleep"
+  ],
+  "errors": [],
+  "platforms": [],
+  "severity": "major",
+  "cause": "TODO：写清楚机制。写不出机制就别收这条 —— 「可能是环境问题」不是病因。",
+  "fix": {
+    "steps": [
+      {
+        "desc": "TODO：填修复步骤。非只读的步骤必须写 rollback。",
+        "risk": "read-only"
+      }
+    ],
+    "verify": "TODO：怎么证明真修好了。命令退出码为 0 不算。",
+    "auto": false
+  },
+  "evidence": "reported",
+  "verified_on": {
+    "date": "2026-12-14",
+    "note": "自动采集自 codex#67699，尚未验证"
+  },
+  "aliases": [
+    "codex#67699"
+  ],
+  "sources": [
+    "https://github.com/openai/codex/pull/67699"
+  ],
+  "tags": [],
+  "_upstream": {
+    "state": "closed",
+    "comments": 1,
+    "reactions": 1,
+    "created": "2026-12-13",
+    "body_excerpt": "End active TUI voice sessions when Windows goes to sleep\n\n## Why\n\nA connection error after suspend can obscure why a voice session ended. Waiting for the connection to close can also inflate the recorded session duration.\n\n## What changed\n\nUse the first Windows suspend notification to stop the active voice session and measure its duration. Show system sleep in chat history and record a successful session with `end_reason=system_sleep`. Preserve any close or failure already received before suspend, even across reconnects.\n\nKeep the event loop responsive while the stop request is pending and finish cleanup after 35 seconds if the session hasn't closed.\n\n## Testing\n\nAdd tests for event ordering across reconnects, session duration and outcome, and processing a close while the stop request is stalled.\n\n<!-- copyberry-projection-id: ad295fe6cec978621435df33858e3e2160f232fd99863b4ee3fe2f2a6b9ffe1b -->"
+  }
+}

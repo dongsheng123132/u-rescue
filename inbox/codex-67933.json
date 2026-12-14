@@ -1,0 +1,50 @@
+{
+  "_draft": true,
+  "_needs": [
+    "cause",
+    "fix.steps",
+    "fix.verify",
+    "platforms",
+    "severity",
+    "title(改成用户说得出口的话)"
+  ],
+  "id": "codex.TODO.require-fresh-approval-for-command-retries-outsi",
+  "tool": "codex",
+  "title": "Require fresh approval for command retries outside the sandbox",
+  "symptoms": [
+    "Require fresh approval for command retries outside the sandbox"
+  ],
+  "errors": [],
+  "platforms": [],
+  "severity": "major",
+  "cause": "TODO：写清楚机制。写不出机制就别收这条 —— 「可能是环境问题」不是病因。",
+  "fix": {
+    "steps": [
+      {
+        "desc": "TODO：填修复步骤。非只读的步骤必须写 rollback。",
+        "risk": "read-only"
+      }
+    ],
+    "verify": "TODO：怎么证明真修好了。命令退出码为 0 不算。",
+    "auto": false
+  },
+  "evidence": "reported",
+  "verified_on": {
+    "date": "2026-12-14",
+    "note": "自动采集自 codex#67933，尚未验证"
+  },
+  "aliases": [
+    "codex#67933"
+  ],
+  "sources": [
+    "https://github.com/openai/codex/pull/67933"
+  ],
+  "tags": [],
+  "_upstream": {
+    "state": "closed",
+    "comments": 1,
+    "reactions": 1,
+    "created": "2026-12-14",
+    "body_excerpt": "Require fresh approval for command retries outside the sandbox\n\n## Why\n\nApproval to run a command in the sandbox does not cover running it without those restrictions. A late reply to the original prompt could also be mistaken for approval of the retry.\n\n## What changed\n\nGive the retry a distinct approval ID while keeping both attempts on one command item. Show permission hooks that the retry requires escalated permissions.\n\nKeep the item open during review. If the retry is declined or fails to launch, report the original exit code and `Command denied by sandbox` without exposing potentially sensitive output. If the retry launches, use its result to complete the item.\n\n## Testing\n\nCover user and Guardian review, late replies, retry launch failures, and the escalated permissions sent to hooks.\n\n<!-- copyberry-projection-id: 46528affbbc648be11d715751081ecccc5292cde71f36d99ae25eec3927d58f5 -->"
+  }
+}
