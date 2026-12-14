@@ -2,6 +2,8 @@
 
 作者 / Author：He Fangsheng (贺方升 / 贺去病; also known as Dosen)· [hequbing.com](https://www.hequbing.com)
 
+本项目的官网卡片：[U-Rescue 故障病例库](https://www.hequbing.com/#p-u-rescue)
+
 > Codex / Claude Code 装不上、连不上、报错了怎么修。
 > 每条病例都写清楚：**什么症状 → 为什么 → 怎么修 → 怎么撤回 → 怎么验证真修好了。**
 
@@ -214,3 +216,13 @@ node scripts/validate.mjs
 ## 许可
 
 Apache-2.0。病例内容和代码都是。拿去改、拿去用、拿去做你自己的产品，都行。
+
+<!-- xlink:related -->
+
+## 相关项目
+
+- [U-Claw 虾盘](https://github.com/dongsheng123132/u-claw): 便携 U 盘工作空间，让配置、记忆与会话随身带走。公开源码，持续迭代。
+- [Harness Doctor](https://github.com/dongsheng123132/harness-doctor): 只读检查 DSH、Claude Code、Codex 与 OpenClaw 的路径、版本和环境，生成脱敏支持包。
+- [CliFleet](https://github.com/dongsheng123132/clifleet): 原名 OpenCodex。以项目文件夹为起点，在同一工作台分屏运行 AI 编程终端；轻量原生桌面应用，持续迭代中。
+
+全部项目见[官网项目索引](https://www.hequbing.com/#p-u-rescue)。
