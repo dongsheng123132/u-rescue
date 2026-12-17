@@ -1,0 +1,50 @@
+{
+  "_draft": true,
+  "_needs": [
+    "cause",
+    "fix.steps",
+    "fix.verify",
+    "platforms",
+    "severity",
+    "title(改成用户说得出口的话)"
+  ],
+  "id": "codex.TODO.support-host-provided-persistence-for-apps-mcp-c",
+  "tool": "codex",
+  "title": "Support host-provided persistence for Apps MCP catalogs",
+  "symptoms": [
+    "Support host-provided persistence for Apps MCP catalogs"
+  ],
+  "errors": [],
+  "platforms": [],
+  "severity": "major",
+  "cause": "TODO：写清楚机制。写不出机制就别收这条 —— 「可能是环境问题」不是病因。",
+  "fix": {
+    "steps": [
+      {
+        "desc": "TODO：填修复步骤。非只读的步骤必须写 rollback。",
+        "risk": "read-only"
+      }
+    ],
+    "verify": "TODO：怎么证明真修好了。命令退出码为 0 不算。",
+    "auto": false
+  },
+  "evidence": "reported",
+  "verified_on": {
+    "date": "2026-12-07",
+    "note": "自动采集自 codex#65798，尚未验证"
+  },
+  "aliases": [
+    "codex#65798"
+  ],
+  "sources": [
+    "https://github.com/openai/codex/pull/65798"
+  ],
+  "tags": [],
+  "_upstream": {
+    "state": "closed",
+    "comments": 1,
+    "reactions": 0,
+    "created": "2026-12-04",
+    "body_excerpt": "Support host-provided persistence for Apps MCP catalogs\n\n## What changed\n\nLet hosts supply an `AppsCatalogPersistence` backend for connection-scoped\nApps catalogs. Prefetch the saved catalog alongside MCP startup so Codex\ncan advertise cached tools while the connection initializes. Tool calls\nstill wait for a live connection.\n\nA successful live listing supersedes the pending cache read and is saved\nwith the discovery revision captured before `tools/list`. If startup\nfails, Codex can still use a cached catalog whose revision remains current.\nThe default backend continues to use an account-scoped disk cache.\n\n## Testing\n\nAdd integration coverage for cache-first startup, cache hits and misses\nafter startup failure, rejection of superseded revisions, and persistence\nafter live startup, reconnect, and refresh.\n\n<!-- copyberry-projection-id: f4f0eab90342b7e90afb079375865099f7453316167b366d4f0bfdac151da6b4 -->"
+  }
+}
