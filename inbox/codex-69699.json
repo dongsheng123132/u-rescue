@@ -1,0 +1,50 @@
+{
+  "_draft": true,
+  "_needs": [
+    "cause",
+    "fix.steps",
+    "fix.verify",
+    "platforms",
+    "severity",
+    "title(改成用户说得出口的话)"
+  ],
+  "id": "codex.TODO.extend-dns-retries-before-macos-artifact-uploads",
+  "tool": "codex",
+  "title": "Extend DNS retries before macOS artifact uploads",
+  "symptoms": [
+    "Extend DNS retries before macOS artifact uploads"
+  ],
+  "errors": [],
+  "platforms": [],
+  "severity": "major",
+  "cause": "TODO：写清楚机制。写不出机制就别收这条 —— 「可能是环境问题」不是病因。",
+  "fix": {
+    "steps": [
+      {
+        "desc": "TODO：填修复步骤。非只读的步骤必须写 rollback。",
+        "risk": "read-only"
+      }
+    ],
+    "verify": "TODO：怎么证明真修好了。命令退出码为 0 不算。",
+    "auto": false
+  },
+  "evidence": "reported",
+  "verified_on": {
+    "date": "2026-12-21",
+    "note": "自动采集自 codex#69699，尚未验证"
+  },
+  "aliases": [
+    "codex#69699"
+  ],
+  "sources": [
+    "https://github.com/openai/codex/pull/69699"
+  ],
+  "tags": [],
+  "_upstream": {
+    "state": "closed",
+    "comments": 1,
+    "reactions": 2,
+    "created": "2026-12-20",
+    "body_excerpt": "Extend DNS retries before macOS artifact uploads\n\n## Why\n\nmacOS can cache a negative DNS answer for about 75 seconds, longer than the previous retry window. Even the lookup that triggers a refresh can return the stale answer. If that lookup falls to `upload-artifact`, it treats `ENOTFOUND` as a terminal error when creating the artifact.\n\n## What changed\n\nRetry DNS lookups on macOS for up to 160 seconds. Run the probe in a child process so the timeout also covers an in-flight system lookup. Proceed with the upload if the probe times out.\n\nRun this check before uploading the macOS `argument-comment-lint` archive. Keep the existing three-probe limit on other platforms.\n\n## Testing\n\nAdd tests for stale answers during cache refresh, persistent lookup failures, and slow lookups that exhaust the retry window.\n\n<!-- copyberry-projection-id: b6a9bad26c3cd4533e56d8de72f4c13afc0d2c741860e06b3f1d8b639fa47c6f -->"
+  }
+}

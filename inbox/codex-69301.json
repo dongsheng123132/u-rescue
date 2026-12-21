@@ -1,0 +1,50 @@
+{
+  "_draft": true,
+  "_needs": [
+    "cause",
+    "fix.steps",
+    "fix.verify",
+    "platforms",
+    "severity",
+    "title(改成用户说得出口的话)"
+  ],
+  "id": "codex.TODO.encapsulate-the-lifecycle-of-turn-environments",
+  "tool": "codex",
+  "title": "Encapsulate the lifecycle of turn environments",
+  "symptoms": [
+    "Encapsulate the lifecycle of turn environments"
+  ],
+  "errors": [],
+  "platforms": [],
+  "severity": "major",
+  "cause": "TODO：写清楚机制。写不出机制就别收这条 —— 「可能是环境问题」不是病因。",
+  "fix": {
+    "steps": [
+      {
+        "desc": "TODO：填修复步骤。非只读的步骤必须写 rollback。",
+        "risk": "read-only"
+      }
+    ],
+    "verify": "TODO：怎么证明真修好了。命令退出码为 0 不算。",
+    "auto": false
+  },
+  "evidence": "reported",
+  "verified_on": {
+    "date": "2026-12-21",
+    "note": "自动采集自 codex#69301，尚未验证"
+  },
+  "aliases": [
+    "codex#69301"
+  ],
+  "sources": [
+    "https://github.com/openai/codex/pull/69301"
+  ],
+  "tags": [],
+  "_upstream": {
+    "state": "closed",
+    "comments": 1,
+    "reactions": 1,
+    "created": "2026-12-19",
+    "body_excerpt": "Encapsulate the lifecycle of turn environments\n\nA selected environment can still be starting or have failed to start, and\na ready executor can go offline. Callers need to distinguish selection,\nstartup, and connection status.\n\nKeep lifecycle variants private to `TurnEnvironmentState` and its snapshot\nimplementation. Give callers dedicated methods to inspect metadata, check\nor await readiness, and resolve an executor for a tool call.\n\nLook up targets in the captured snapshot before checking readiness so\ntools can distinguish an unselected environment from an unavailable one.\n\n<!-- copyberry-projection-id: 547a985046b9b40e4828d7d5bfe604e3808fbf244f1eba7a30b7e64ad0824d66 -->"
+  }
+}
