@@ -1,0 +1,50 @@
+{
+  "_draft": true,
+  "_needs": [
+    "cause",
+    "fix.steps",
+    "fix.verify",
+    "platforms",
+    "severity",
+    "title(改成用户说得出口的话)"
+  ],
+  "id": "codex.TODO.stabilize-sandbox-approval-and-git-attribution-t",
+  "tool": "codex",
+  "title": "Stabilize sandbox, approval, and Git attribution tests",
+  "symptoms": [
+    "Stabilize sandbox, approval, and Git attribution tests"
+  ],
+  "errors": [],
+  "platforms": [],
+  "severity": "major",
+  "cause": "TODO：写清楚机制。写不出机制就别收这条 —— 「可能是环境问题」不是病因。",
+  "fix": {
+    "steps": [
+      {
+        "desc": "TODO：填修复步骤。非只读的步骤必须写 rollback。",
+        "risk": "read-only"
+      }
+    ],
+    "verify": "TODO：怎么证明真修好了。命令退出码为 0 不算。",
+    "auto": false
+  },
+  "evidence": "reported",
+  "verified_on": {
+    "date": "2026-12-21",
+    "note": "自动采集自 codex#69266，尚未验证"
+  },
+  "aliases": [
+    "codex#69266"
+  ],
+  "sources": [
+    "https://github.com/openai/codex/pull/69266"
+  ],
+  "tags": [],
+  "_upstream": {
+    "state": "closed",
+    "comments": 1,
+    "reactions": 1,
+    "created": "2026-12-18",
+    "body_excerpt": "Stabilize sandbox, approval, and Git attribution tests\n\n## Why\n\nTests that inspect a single tool response can see a running session or\nonly a terminal echo when startup is slow. The Git attribution test also\nrelied on a fixed delay to keep a stale policy request in flight during\nan account switch.\n\n## What changed\n\n- Increase `yield_time_ms` for affected commands and check successful\n  exits in the sandbox and exec policy tests.\n- Limit skill discovery to the test fixtures and keep the approval probe\n  read-only for the shell even when Bazel runs under a temporary directory.\n- Report fresh `procfs` coverage only when the sandbox diagnostic confirms\n  that path.\n- Hold the stale policy response until the account changes, use the\n  production timeout in tests, and verify that the retry resolves the\n  new account's policy without timing out.\n\n<!-- copyberry-projection-id: 124d60f76833c892e90bbacff892aadcc28a68fbcd077b8ab7bb4087be117845 -->"
+  }
+}
