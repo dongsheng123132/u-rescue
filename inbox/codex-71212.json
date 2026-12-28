@@ -1,0 +1,50 @@
+{
+  "_draft": true,
+  "_needs": [
+    "cause",
+    "fix.steps",
+    "fix.verify",
+    "platforms",
+    "severity",
+    "title(改成用户说得出口的话)"
+  ],
+  "id": "codex.TODO.wait-for-local-shutdown-before-restarting-asyncc",
+  "tool": "codex",
+  "title": "Wait for local shutdown before restarting `AsyncCodex`",
+  "symptoms": [
+    "Wait for local shutdown before restarting `AsyncCodex`"
+  ],
+  "errors": [],
+  "platforms": [],
+  "severity": "major",
+  "cause": "TODO：写清楚机制。写不出机制就别收这条 —— 「可能是环境问题」不是病因。",
+  "fix": {
+    "steps": [
+      {
+        "desc": "TODO：填修复步骤。非只读的步骤必须写 rollback。",
+        "risk": "read-only"
+      }
+    ],
+    "verify": "TODO：怎么证明真修好了。命令退出码为 0 不算。",
+    "auto": false
+  },
+  "evidence": "reported",
+  "verified_on": {
+    "date": "2026-12-28",
+    "note": "自动采集自 codex#71212，尚未验证"
+  },
+  "aliases": [
+    "codex#71212"
+  ],
+  "sources": [
+    "https://github.com/openai/codex/pull/71212"
+  ],
+  "tags": [],
+  "_upstream": {
+    "state": "closed",
+    "comments": 1,
+    "reactions": 1,
+    "created": "2026-12-27",
+    "body_excerpt": "Wait for local shutdown before restarting `AsyncCodex`\n\n## Why\n\nCancelling `AsyncCodex.close()` could let a new session start while the previous App Server process was still shutting down. If the shutdown executor rejected the work, the client could also lose its reference to a live session.\n\n## What changed\n\nReserve a shutdown worker before detaching the session. Make repeated calls to `close()` and new initialization attempts wait for local cleanup, including any child process that finishes launching during shutdown. Propagate cancellation once cleanup finishes.\n\nLet turn handles read buffered results from closed subscriptions without restarting the client.\n\n## Testing\n\nAdd Python SDK regression tests for cancelled and repeated shutdown, late child processes, worker startup failures, and turn handles that outlive their connection.\n\n<!-- copyberry-projection-id: 4b7b526ad1f8dcd90e37774c1cd94744e3ba4dc836aa8eb64b8e3a6777e304fd -->"
+  }
+}
