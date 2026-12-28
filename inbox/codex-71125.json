@@ -1,0 +1,50 @@
+{
+  "_draft": true,
+  "_needs": [
+    "cause",
+    "fix.steps",
+    "fix.verify",
+    "platforms",
+    "severity",
+    "title(改成用户说得出口的话)"
+  ],
+  "id": "codex.TODO.support-legacy-mcp-servers-over-sse-in-the-types",
+  "tool": "codex",
+  "title": "Support legacy MCP servers over SSE in the TypeScript SDK",
+  "symptoms": [
+    "Support legacy MCP servers over SSE in the TypeScript SDK"
+  ],
+  "errors": [],
+  "platforms": [],
+  "severity": "major",
+  "cause": "TODO：写清楚机制。写不出机制就别收这条 —— 「可能是环境问题」不是病因。",
+  "fix": {
+    "steps": [
+      {
+        "desc": "TODO：填修复步骤。非只读的步骤必须写 rollback。",
+        "risk": "read-only"
+      }
+    ],
+    "verify": "TODO：怎么证明真修好了。命令退出码为 0 不算。",
+    "auto": false
+  },
+  "evidence": "reported",
+  "verified_on": {
+    "date": "2026-12-28",
+    "note": "自动采集自 codex#71125，尚未验证"
+  },
+  "aliases": [
+    "codex#71125"
+  ],
+  "sources": [
+    "https://github.com/openai/codex/pull/71125"
+  ],
+  "tags": [],
+  "_upstream": {
+    "state": "closed",
+    "comments": 1,
+    "reactions": 1,
+    "created": "2026-12-27",
+    "body_excerpt": "Support legacy MCP servers over SSE in the TypeScript SDK\n\nLegacy MCP servers advertise a separate POST endpoint over an SSE stream.\nUse `legacyMcpSse` under `config.mcp_servers` to connect to one of these\nservers without changing the transports used by other servers.\n\nThe SDK bundles a Node.js relay that bridges stdio to SSE and HTTP POST.\nIt requires a same-origin POST endpoint, refuses redirects, and can read\na bearer token from the CLI environment. It retries transient startup\nfailures twice and never replays a POST.\n\nIntegration tests cover a CLI tool call after a startup disconnect,\ncancellation during a pending POST, cleanup on EOF, proxy bypass, and\nthe timeout for an unacknowledged POST.\n\n<!-- copyberry-projection-id: a7b0e7b19c765037dc61b54a9811c8a91464e82d4a2051bcb092c682f1281ec9 -->"
+  }
+}

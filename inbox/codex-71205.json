@@ -1,0 +1,50 @@
+{
+  "_draft": true,
+  "_needs": [
+    "cause",
+    "fix.steps",
+    "fix.verify",
+    "platforms",
+    "severity",
+    "title(改成用户说得出口的话)"
+  ],
+  "id": "codex.TODO.send-stdin-eof-before-waiting-for-python-sdk-lau",
+  "tool": "codex",
+  "title": "Send stdin EOF before waiting for Python SDK launchers to exit",
+  "symptoms": [
+    "Send stdin EOF before waiting for Python SDK launchers to exit"
+  ],
+  "errors": [],
+  "platforms": [],
+  "severity": "major",
+  "cause": "TODO：写清楚机制。写不出机制就别收这条 —— 「可能是环境问题」不是病因。",
+  "fix": {
+    "steps": [
+      {
+        "desc": "TODO：填修复步骤。非只读的步骤必须写 rollback。",
+        "risk": "read-only"
+      }
+    ],
+    "verify": "TODO：怎么证明真修好了。命令退出码为 0 不算。",
+    "auto": false
+  },
+  "evidence": "reported",
+  "verified_on": {
+    "date": "2026-12-28",
+    "note": "自动采集自 codex#71205，尚未验证"
+  },
+  "aliases": [
+    "codex#71205"
+  ],
+  "sources": [
+    "https://github.com/openai/codex/pull/71205"
+  ],
+  "tags": [],
+  "_upstream": {
+    "state": "closed",
+    "comments": 1,
+    "reactions": 1,
+    "created": "2026-12-27",
+    "body_excerpt": "Send stdin EOF before waiting for Python SDK launchers to exit\n\n## Why\n\nSome launchers wait for EOF on stdin before running cleanup. Waiting for the child to exit before closing stdin could force the SDK to kill it before cleanup ran.\n\n## What changed\n\nClose stdin before signaling the child when no write is active. If a write is in progress, signal the child first and share a two-second deadline between the writer and the child. If the writer stays blocked, close stdin in a background thread so a descendant holding the pipe open cannot stall shutdown.\n\nDetach the writer lock on startup failure so cleanup can handle writes that began before the reader thread started.\n\n## Testing\n\nAdd regression tests for launcher cleanup with both synchronous and asynchronous clients, blocked writes, inherited pipes, reader startup failure, and restarting while an earlier write is still unwinding.\n\n<!-- copyberry-projection-id: c93c57bb67d60668c340501cd5ea248efc7400b5ad18ee93f284ba56f0e86dbc -->"
+  }
+}
